@@ -1,11 +1,10 @@
-
 * {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 0;
     max-width: 100%;
 }
 
@@ -17,10 +16,16 @@ body {
     background: linear-gradient(to right, #14213D, #030221);
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     color: white;
+    overflow-wrap: break-word;
 }
 
 section {
     scroll-margin-top: 0;
+}
+
+img,
+iframe {
+    max-width: 100%;
 }
 
 .reveal {
@@ -35,6 +40,11 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    h1 {
+        clip-path: none !important;
+        animation: none !important;
+    }
+
     .reveal {
         opacity: 1;
         transform: none;
@@ -49,7 +59,7 @@ nav {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 50px;
+    gap: clamp(15px, 3vw, 50px);
     position: fixed;
     top: 0;
     z-index: 1000;
@@ -121,16 +131,20 @@ nav a.active {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 90px 80px 0;
-    gap: 50px;
+    padding: 90px clamp(20px, 5vw, 80px) 40px;
+    flex-wrap: wrap;
+    align-content: center;
+    column-gap: clamp(25px, 4vw, 50px);
+    row-gap: 20px;
     box-sizing: border-box;
-    margin-top: -50px;
+    margin-top: 0;
     min-width: 0;
 }
 
 #pfp-img {
-    width: 400px;
-    height: 400px;
+    width: clamp(260px, 30vw, 400px);
+    height: auto;
+    aspect-ratio: 1 / 1;
     max-width: 100%;
     object-fit: cover;
     filter: drop-shadow(0 0 20px #3A86FF);
@@ -144,7 +158,7 @@ nav a.active {
 }
 
 #wordings {
-    flex: 1;
+    flex: 1 1 400px;
     min-width: 0;
     text-align: right;
     position: relative;
@@ -163,22 +177,21 @@ h1 {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-size: 45px;
+    font-size: clamp(28px, 3.5vw, 45px);
     padding: 0;
     margin: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    width: 0;
-    animation: typing 3s steps(20, end) forwards;
+    width: 100%;
+    line-height: 1.3;
+    animation: typing 3s steps(20, end) backwards;
 }
 
 @keyframes typing {
     from {
-        width: 0;
+        clip-path: inset(0 100% 0 0);
     }
 
     to {
-        width: 100%;
+        clip-path: inset(0 0 0 0);
     }
 }
 
@@ -288,9 +301,9 @@ h1 {
     grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
     align-items: center;
     column-gap: 30px;
-    min-height: calc(100vh - 90px);
-    padding: 35px 60px;
-    margin-top: 90px;
+    min-height: 100vh;
+    padding: 120px clamp(20px, 4vw, 60px) 40px;
+    margin-top: 0;
     box-sizing: border-box;
     min-width: 0;
 }
@@ -346,7 +359,7 @@ h1 {
     text-align: center;
     flex-direction: column;
     justify-content: center;
-    margin-left: 80px;
+    margin-left: clamp(0px, 5vw, 80px);
     gap: 15px;
     min-width: 0;
     width: auto;
@@ -357,8 +370,8 @@ h1 {
 #educational-timeline {
     width: 80%;
     max-width: 100%;
-    height: 280px;
-    padding: 5px;
+    min-height: 280px;
+    padding: 5px 15px 5px 5px;
     box-sizing: border-box;
 
     background: rgba(3, 8, 40, 0.40);
@@ -450,9 +463,9 @@ h1 {
     background-clip: text;
     -webkit-text-fill-color: transparent;
     font-size: 28px;
-    margin-left: 220px;
+    margin-left: auto;
+    margin-right: auto;
     text-align: center;
-    margin-right: 230px;
 }
 
 #hobbies-grid {
@@ -546,7 +559,7 @@ h1 {
 
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
     box-sizing: border-box;
-    height: 270px;
+    min-height: 270px;
     transition: 0.3s ease;
     min-width: 0;
 }
@@ -673,7 +686,7 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 50px 100px;
+    padding: 120px clamp(20px, 7vw, 100px) 50px;
     box-sizing: border-box;
     flex-direction: row;
     gap: 50px;
@@ -764,7 +777,7 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 50px 100px;
+    padding: 120px clamp(20px, 7vw, 100px) 50px;
     flex-direction: column;
     box-sizing: border-box;
     gap: 40px;
@@ -785,6 +798,7 @@ h1 {
 #skill-tools {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 30px;
@@ -795,7 +809,8 @@ h1 {
 .tools {
     width: 300px;
     max-width: 100%;
-    height: 220px;
+    min-height: 220px;
+    padding: 15px;
 
     background: rgba(3, 8, 40, 0.40);
     backdrop-filter: blur(12px);
@@ -843,7 +858,8 @@ h1 {
     color: #B7C9E8;
 }
 
-.images {
+.images,
+.tools img {
     width: 80px;
     height: 80px;
     object-fit: contain;
@@ -1040,10 +1056,8 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 100px;
+    padding: 120px clamp(20px, 7vw, 100px) 60px;
     box-sizing: border-box;
-    position: relative;
-    bottom: 140px;
     min-width: 0;
 }
 
@@ -1086,7 +1100,7 @@ h1 {
 
 #first-name,
 #last-name {
-    width: 242px;
+    width: min(242px, calc(50% - 14px));
     max-width: 100%;
     height: 45px;
     background: rgba(255, 255, 255, 0.06);
@@ -1097,6 +1111,20 @@ h1 {
     padding: 10px;
     margin: 10px 10px 10px 0;
     box-sizing: border-box;
+}
+
+#contact-content > div {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+}
+
+#contact-content > div input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    margin-right: 0;
 }
 
 #email {
@@ -1173,7 +1201,7 @@ h1 {
     width: 100%;
     max-width: 500px;
     min-width: 0;
-    height: 70px;
+    min-height: 70px;
     box-sizing: border-box;
 
     display: flex;
@@ -1227,6 +1255,7 @@ h1 {
     margin: 0;
     line-height: 1.2;
     color: #E6D8D8;
+    overflow-wrap: anywhere;
 }
 
 .btn {
@@ -1254,7 +1283,9 @@ footer {
     align-items: center;
     background-color: #030221;
     width: 100%;
-    height: 100px;
+    min-height: 100px;
+    padding: 15px 10px;
+    box-sizing: border-box;
 }
 
 footer p {
@@ -1263,10 +1294,41 @@ footer p {
     color: white;
 }
 
+@media screen and (min-width: 1001px) and (max-width: 1200px) {
+
+    nav a {
+        margin-right: 5px;
+        font-size: 14px;
+    }
+
+    #about {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    #about-content {
+        margin-left: 0;
+        align-items: center;
+    }
+
+    #quick-facts,
+    #educational-timeline {
+        width: 100%;
+    }
+
+    #favorites-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #contact-left,
+    #contact-content {
+        max-width: 500px;
+    }
+}
+
 @media screen and (max-width: 1000px) {
 
     html {
-        scroll-padding-top: 110px;
+        scroll-padding-top: 0;
     }
 
     header {
@@ -1283,6 +1345,9 @@ footer p {
     }
 
     nav h3 {
+        width: 100%;
+        margin: 0;
+        text-align: center;
         font-size: 20px;
     }
 
@@ -1295,18 +1360,19 @@ footer p {
         flex-direction: column;
         justify-content: center;
         text-align: center;
-        padding: 130px 40px 50px;
+        padding: 150px 40px 50px;
         margin-top: 0;
         gap: 30px;
     }
 
     #pfp-img {
-        width: 300px;
-        height: 300px;
+        width: min(300px, 80%);
+        height: auto;
         margin-top: 0;
     }
 
     #wordings {
+        flex: 0 0 auto;
         text-align: center;
         width: 100%;
     }
@@ -1317,8 +1383,7 @@ footer p {
 
     h1 {
         font-size: 38px;
-        white-space: normal;
-        width: 100%;
+        clip-path: none;
         animation: none;
     }
 
@@ -1341,9 +1406,10 @@ footer p {
         width: 200px;
         box-sizing: border-box;
     }
-   
+
     #about {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
         padding: 120px 40px 50px;
         margin-top: 0;
         gap: 30px;
@@ -1396,8 +1462,6 @@ footer p {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* FAVORITES */
-
     #about3 {
         padding: 120px 40px 50px;
     }
@@ -1418,8 +1482,6 @@ footer p {
     #ul-grid li img {
         height: 250px;
     }
-
-    /* SKILLS */
 
     #skills {
         flex-direction: column;
@@ -1469,6 +1531,10 @@ footer p {
         padding: 120px 40px 60px;
     }
 
+    #goals-content {
+        order: -1;
+    }
+
     #goals-content,
     #goals-content2 {
         width: 100%;
@@ -1499,7 +1565,7 @@ footer p {
 
     #first-name,
     #last-name {
-        width: calc(50% - 10px);
+        width: calc(50% - 14px);
     }
 
     #email,
@@ -1517,12 +1583,40 @@ footer p {
         width: 100%;
         max-width: 100%;
     }
+
+    #home,
+    #about2,
+    #about3,
+    #about4,
+    #skills,
+    #skills2,
+    #skills3,
+    #goals {
+        min-height: auto;
+    }
+
+    #email,
+    #message,
+    #first-name,
+    #last-name {
+        font-size: 16px;
+    }
+
+    #contact-content > div,
+    .soc-media {
+        max-width: 100%;
+    }
 }
 
 @media screen and (max-width: 650px) {
 
+    #contact-content > div {
+        flex-direction: column;
+        gap: 0;
+    }
+
     html {
-        scroll-padding-top: 130px;
+        scroll-padding-top: 0;
     }
 
     body {
@@ -1532,8 +1626,6 @@ footer p {
     header {
         font-size: 28px;
     }
-
-    /* NAVIGATION */
 
     nav {
         min-height: 90px;
@@ -1563,16 +1655,16 @@ footer p {
     #projects {
         min-height: auto;
     }
-   
+
     #hero-section {
-        min-height: 100vh;
-        padding: 140px 20px 50px;
+        min-height: auto;
+        padding: 160px 20px 50px;
         gap: 25px;
     }
 
     #pfp-img {
-        width: 220px;
-        height: 220px;
+        width: min(220px, 75%);
+        height: auto;
     }
 
     #first {
@@ -1581,12 +1673,9 @@ footer p {
 
     h1 {
         font-size: 28px;
-        white-space: normal;
-        width: 100%;
-        animation: none;
         line-height: 1.3;
     }
-   
+
     #paragraph {
         font-size: 13px;
         line-height: 1.7;
@@ -1744,7 +1833,7 @@ footer p {
     #ul-grid li p {
         font-size: 13px;
     }
-   
+
     #skills {
         flex-direction: column;
         align-items: stretch;
@@ -1778,7 +1867,7 @@ footer p {
     .skill-bar {
         height: 13px;
     }
-   
+
     #skills2 {
         padding: 120px 20px 50px;
         gap: 25px;
@@ -1809,11 +1898,12 @@ footer p {
         height: 200px;
     }
 
-    .images {
+    .images,
+    .tools img {
         width: 65px;
         height: 65px;
     }
-   
+
     #skills3 {
         padding: 120px 20px 50px;
     }
@@ -1849,7 +1939,7 @@ footer p {
     .certificate-card p {
         font-size: 12px;
     }
-   
+
     #goals {
         flex-direction: column;
         padding: 120px 20px 50px;
@@ -1883,7 +1973,7 @@ footer p {
         font-size: 13px;
         line-height: 1.7;
     }
-   
+
     #contact {
         padding: 120px 20px 50px;
         bottom: 0;
@@ -1967,7 +2057,7 @@ footer p {
         margin-right: 5px;
         font-size: 11px;
     }
-   
+
     footer {
         height: auto;
         min-height: 90px;
@@ -1978,5 +2068,34 @@ footer p {
     footer p {
         font-size: 11px;
         line-height: 1.6;
+    }
+}
+
+@media screen and (max-width: 360px) {
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    #hero-section,
+    #about,
+    #about2,
+    #about3,
+    #about4,
+    #skills,
+    #skills2,
+    #skills3,
+    #goals,
+    #contact {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .link {
+        flex-wrap: wrap;
     }
 }
