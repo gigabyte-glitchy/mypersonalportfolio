@@ -2,6 +2,21 @@
     box-sizing: border-box;
 }
 
+#bg-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bg-particles {
+        display: none;
+    }
+}
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 0;
@@ -31,7 +46,7 @@ iframe {
 .reveal {
     opacity: 0;
     transform: translateY(60px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition: opacity 1.5s ease, transform 1.5s ease;
 }
 
 .reveal.active {
@@ -442,6 +457,14 @@ h1 {
     text-align: center;
 }
 
+#hobbies-description {
+
+    color: #B7C9E8;
+    font-size: 14px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
 #hobbies-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -507,6 +530,13 @@ h1 {
     text-align: left;
     font-size: 35px;
     margin: 10px 0;
+}
+
+#favorites-description {
+    color: #B7C9E8;
+    font-size: 14px;
+    margin-bottom: 50px;
+    text-align: center;
 }
 
 #favorites-grid {
@@ -767,6 +797,8 @@ h1 {
 .toolkit-description {
     color: #B7C9E8;
     font-size: 14px;
+    margin-top: -20px;
+    margin-bottom: -10px;
 }
 
 #skill-tools {
